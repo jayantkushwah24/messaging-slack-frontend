@@ -4,7 +4,8 @@ import { SigninContainer } from "@/components/organisms/Auth/SignInContainer";
 import { SignupContainer } from "@/components/organisms/Auth/SignUpContainer";
 import NotFound from "@/pages/Not found/NotFound";
 import { ProtectedRoute } from "@/components/molecules/ProtectedRoute/ProtectedRoute";
-import Home from "@/pages/Home/Home";
+import { WorkspaceLayout } from "@/pages/Workspace/Layout";
+import { Home } from "@/pages/Home/Home";
 
 export const AppRoutes = () => {
   return (
@@ -30,6 +31,14 @@ export const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/workspaces/:workspaceId"
+        element={
+          <ProtectedRoute>
+            <WorkspaceLayout>Workspace</WorkspaceLayout>
           </ProtectedRoute>
         }
       />
