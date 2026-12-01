@@ -1,10 +1,11 @@
 import { useAuth } from "@/hooks/context/useAuth";
 import { createWorkspaceRequest } from "@/api/workspaces";
 import { toast } from "@/components/ui/toast-manager";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export const useCreateWorkspace = () => {
   const { auth } = useAuth();
+  const queryClient = useQueryClient();
   const {
     isSuccess,
     error,
@@ -13,7 +14,10 @@ export const useCreateWorkspace = () => {
   } = useMutation({
     mutationFn: (workspaceData) =>
       createWorkspaceRequest({ ...workspaceData, token: auth.token }),
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["fetchWorkspace", auth.user?._id],
+      });
       toast.add({
         title: "Workspace created",
         description: "Your workspace is ready.",

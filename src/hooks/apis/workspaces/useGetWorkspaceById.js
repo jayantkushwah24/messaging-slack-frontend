@@ -7,10 +7,11 @@ export const useGetWorkspaceById = (workspaceId) => {
   const {
     data: workspace,
     isSuccess,
+    isPending,
     error,
     isFetching,
   } = useQuery({
-    queryKey: [`get-workspace-by-id-${workspaceId}`],
+    queryKey: ["get-workspace-by-id", auth.user?._id, workspaceId],
     queryFn: () =>
       getWorkspaceDetailsRequest({ workspaceId, token: auth.token }),
     staleTime: 10 * 1000, 
@@ -19,6 +20,7 @@ export const useGetWorkspaceById = (workspaceId) => {
   return {
     workspace,
     isSuccess,
+    isPending,
     error,
     isFetching,
   };

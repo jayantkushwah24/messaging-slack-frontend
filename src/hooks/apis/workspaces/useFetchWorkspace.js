@@ -10,7 +10,7 @@ export const useFetchWorkspace = () => {
     isFetching,
     data: workspaces,
   } = useQuery({
-    queryKey: ["fetchWorkspace"],
+    queryKey: ["fetchWorkspace", auth.user?._id],
     queryFn: () => getWorkspacesRequest({ token: auth.token }),
     staleTime: 1000 * 30,
   });
