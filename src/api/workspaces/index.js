@@ -57,4 +57,42 @@ export const getWorkspaceDetailsRequest = async ({ workspaceId, token }) => {
       "An error occurred while fetching workspace details.";
     throw new Error(message, { cause: error });
   }
-}
+};
+
+export const deleteWorkspaceRequest = async ({ workspaceId, token }) => {
+  try {
+    const response = await axiosConfig.delete(`/workspaces/${workspaceId}`, {
+      headers: {
+        "x-access-token": `${token}`,
+      },
+    });
+    return response?.data?.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An error occurred while deleting workspace.";
+    throw new Error(message, { cause: error });
+  }
+};
+
+export const updateWorkspaceRequest = async ({ workspaceId, name, token }) => {
+  try {
+    const response = await axiosConfig.put(
+      `/workspaces/${workspaceId}`,
+      { name },
+      {
+        headers: {
+          "x-access-token": `${token}`,
+        },
+      },
+    );
+    return response?.data?.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An error occurred while updating workspace.";
+    throw new Error(message, { cause: error });
+  }
+};

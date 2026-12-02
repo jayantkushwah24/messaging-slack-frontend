@@ -6,6 +6,7 @@ export const WorkspacePreferencesModalContextProvider = ({ children }) => {
   const [openWorkspacePreferencesModal, setOpenWorkspacePreferencesModal] =
     useState(false);
   const [initialValue, setInitialValue] = useState("");
+  const [workspaceId, setWorkspaceId] = useState(null);
 
   return (
     <WorkspacePreferencesModalContext.Provider
@@ -14,6 +15,8 @@ export const WorkspacePreferencesModalContextProvider = ({ children }) => {
         setOpenWorkspacePreferencesModal,
         initialValue,
         setInitialValue,
+        workspaceId,
+        setWorkspaceId,
       }}
     >
       {children}

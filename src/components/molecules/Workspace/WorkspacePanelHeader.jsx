@@ -19,7 +19,12 @@ const WorkspacePanelHeader = ({ workspace }) => {
       const memberId = member?.memberId?._id ?? member?.memberId;
       return memberId === auth?.user?._id && member?.role === "admin";
     });
-  const { setOpenWorkspacePreferencesModal } = useWorkspacePreferencesModal();
+  const {
+    setOpenWorkspacePreferencesModal,
+    setInitialValue,
+    setWorkspaceId,
+  } =
+    useWorkspacePreferencesModal();
 
   return (
     <div className="flex h-14 items-center justify-between border-b border-white/10 bg-[#3f0e40] px-3 text-white">
@@ -47,7 +52,11 @@ const WorkspacePanelHeader = ({ workspace }) => {
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 className="cursor-pointer px-3 py-2"
-                onClick={() => setOpenWorkspacePreferencesModal(true)}
+                onClick={() => {
+                  setOpenWorkspacePreferencesModal(true);
+                  setInitialValue(workspace?.name);
+                  setWorkspaceId(workspace?._id);
+                }}
               >
                 Preferences
               </DropdownMenuItem>
