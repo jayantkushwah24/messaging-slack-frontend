@@ -96,3 +96,28 @@ export const updateWorkspaceRequest = async ({ workspaceId, name, token }) => {
     throw new Error(message, { cause: error });
   }
 };
+
+export const addChannelToWorkspaceRequest = async ({
+  workspaceId,
+  channelName,
+  token,
+}) => {
+  try {
+    const response = await axiosConfig.put(
+      `/workspaces/${workspaceId}/channels`,
+      { channelName },
+      {
+        headers: {
+          "x-access-token": token,
+        },
+      },
+    );
+    return response?.data?.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An error occurred while adding channel to workspace.";
+    throw new Error(message, { cause: error });
+  }
+};

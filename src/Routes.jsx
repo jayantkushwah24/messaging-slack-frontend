@@ -6,6 +6,8 @@ import NotFound from "@/pages/Not found/NotFound";
 import { ProtectedRoute } from "@/components/molecules/ProtectedRoute/ProtectedRoute";
 import { WorkspaceLayout } from "@/pages/Workspace/Layout";
 import { Home } from "@/pages/Home/Home";
+import { WorkspaceHome } from "@/pages/Workspace/WorkspaceHome";
+import { WorkspaceChannel } from "@/pages/Workspace/WorkspaceChannel";
 
 export const AppRoutes = () => {
   return (
@@ -38,10 +40,13 @@ export const AppRoutes = () => {
         path="/workspaces/:workspaceId"
         element={
           <ProtectedRoute>
-            <WorkspaceLayout>Workspace</WorkspaceLayout>
+            <WorkspaceLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<WorkspaceHome />} />
+        <Route path="channels/:channelId" element={<WorkspaceChannel />} />
+      </Route>
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );
